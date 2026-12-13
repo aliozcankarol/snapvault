@@ -11,7 +11,7 @@ variable "project_suffix" {
 variable "aws_region" {
   description = "AWS region for S3, Lambda, and Secrets Manager."
   type        = string
-  default     = "eu-central-1"
+  default     = "eu-north-1"
 }
 
 variable "azure_callback_url" {

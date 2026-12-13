@@ -33,12 +33,12 @@ flowchart LR
 
 | Mandatory Component | Cloud Provider | Service / Implementation | Why This Cloud & Service |
 | :--- | :--- | :--- | :--- |
-| **Web Interface** | **Azure** | Azure Static Web Apps (Free SKU, React + Vite) | Zero-cost static hosting with global CDN and native SPA routing (`staticwebapp.config.json`). |
+| **Web Interface** | **Azure** | Azure Static Web Apps (Free SKU, `eastus2` + Global CDN, React + Vite) | Zero-cost static hosting with global CDN and native SPA routing (`staticwebapp.config.json`). |
 | **Authentication** | **Azure** | Microsoft Entra ID (SPA + API App Registration) | Native Microsoft identity provider; backend validates RS256 JWTs against Entra JWKS. |
-| **Backend API** | **Azure** | Azure Container Apps (Consumption, `min_replicas = 0`) | Scales to zero when idle (no always-on VM cost) and pulls public images from GHCR without needing paid ACR. |
+| **Backend API** | **Azure** | Azure Container Apps (Consumption, `swedencentral`, `min_replicas = 0`) | Scales to zero when idle (no always-on VM cost) and pulls public images from GHCR without needing paid ACR. |
 | **Database** | **Azure** | Azure Cosmos DB NoSQL (`free_tier_enabled = true`, 400 RU/s) | First 1,000 RU/s and 25 GB are free per subscription; partitioned by `/owner_id`. |
 | **Secrets (Azure)** | **Azure** | Azure Key Vault (RBAC + User-Assigned Managed Identity) | Stores Cosmos key, AWS S3 signer keys, and webhook secret; injected via Key Vault references—zero plaintext secrets. |
-| **Object Storage** | **AWS** | Amazon S3 (`eu-central-1`, all public access blocked) | Durable private object storage with native bucket-level S3 event notifications and CORS for direct browser PUTs. |
+| **Object Storage** | **AWS** | Amazon S3 (`eu-north-1` Stockholm, all public access blocked) | Durable private object storage co-located in Sweden near Azure `swedencentral` for low cross-cloud latency, with bucket-level S3 event notifications and CORS. |
 | **Serverless Function** | **AWS** | AWS Lambda (Python 3.12, `s3:ObjectCreated:*` trigger) | Pure event-driven compute triggered asynchronously on upload; scales to zero with 1M free requests/month. |
 | **Secrets (AWS)** | **AWS** | AWS Secrets Manager | Holds the HMAC webhook secret read by Lambda at runtime (`recovery_window_in_days = 0`). |
 | **Analytics** | **Google** | Google Analytics 4 (`gtag.js`) | Tracks page views plus custom events (`user_sign_in`, `upload_photo`, `delete_photo`). |
@@ -139,9 +139,24 @@ cd frontend && npm ci && npm run build
 - AWS USD 5 Budget Alert (`snapvault-5usd-budget`):
   ![AWS Budget Alert](docs/screenshots/aws-budget.jpg)
 
-> Add post-deploy actual cost screenshots here before final submission:
-> - Azure Actual Cost: `docs/screenshots/azure-cost.png`
-> - AWS Actual Cost: `docs/screenshots/aws-cost.png`
+**Post-Deploy Actual Costs (USD 0.00 across both clouds):**
+
+- Azure Cost Management (`$0.00` spent):
+  ![Azure Actual Cost](docs/screenshots/azure-cost.jpg)
+- AWS Cost Explorer (`$0.00` spent):
+  ![AWS Actual Cost](docs/screenshots/aws-cost.jpg)
+
+---
+
+## Verified Live Deployment
+
+- **Live Web App (Azure Static Web Apps):** `https://lively-sea-06126290f.4.azurestaticapps.net`
+- **Live Backend Health (Azure Container Apps):** `https://ca-snapvault-api-ak2601.icyrock-965462eb.swedencentral.azurecontainerapps.io/health`
+- **Live Cross-Cloud End-to-End Evidence:**
+  - Microsoft Entra ID Sign-In + Private AWS S3 Upload + AWS Lambda Metadata (`2940 × 1912 px`, SHA-256) + Azure Cosmos DB (`READY`):
+    ![SnapVault Live App](docs/screenshots/live-app.jpg)
+  - Google Analytics 4 Realtime Custom Event (`upload_photo` recorded live):
+    ![GA4 Realtime](docs/screenshots/ga4-realtime.jpg)
 
 ---
 
