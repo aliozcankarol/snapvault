@@ -162,7 +162,7 @@ cd frontend && npm ci && npm run build
 
 ## Demo Video
 
-- **Video Link:** _(Add unlisted YouTube / OneDrive / Google Drive link here before submission)_
+- **Video Link:** [SnapVault Multi-Cloud Demo (YouTube — Unlisted, 9m 35s)](https://youtu.be/QM90A87OucI)
 - **Outline:** Follows the 1–4–4–1 minute guide in [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md).
 
 ---
