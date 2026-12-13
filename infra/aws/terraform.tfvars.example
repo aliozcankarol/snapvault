@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (ignored by Git) for local terraform apply
+project_suffix     = "dev01"
+aws_region         = "eu-central-1"
+azure_callback_url = ""
+frontend_url       = ""

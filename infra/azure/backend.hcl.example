@@ -1,0 +1,6 @@
+# Copy to backend.hcl (ignored by Git) for local terraform init
+resource_group_name  = "rg-snapvault-tfstate"
+storage_account_name = "stsnapvaultstateXXXX"
+container_name       = "tfstate"
+key                  = "azure.tfstate"
+use_azuread_auth     = true

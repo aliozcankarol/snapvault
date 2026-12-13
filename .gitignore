@@ -1,0 +1,40 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*.secret
+
+# Terraform (keep .terraform.lock.hcl committed)
+**/.terraform/*
+**/.build/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*.tfplan
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend / Node
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

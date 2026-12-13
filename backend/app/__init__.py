@@ -1,0 +1,1 @@
+"""SnapVault FastAPI backend package."""
