@@ -17,7 +17,7 @@ variable "location" {
 variable "swa_location" {
   description = "Azure Static Web Apps region (must be one of the 5 supported SWA regions)."
   type        = string
-  default     = "westeurope"
+  default     = "eastus2"
 
   validation {
     condition     = contains(["westus2", "centralus", "eastus2", "westeurope", "eastasia"], var.swa_location)
